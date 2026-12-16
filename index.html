@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ContactHub - Smart Contact Manager</title>
+<link rel="stylesheet" href="css/bootstrap.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><rect x="3" y="4" width="17" height="16" rx="3"/><path d="M8 4v16"/><circle cx="14" cy="10" r="1.7"/><path d="M11.3 16.2c.4-1.7 1.6-2.5 2.7-2.5s2.3.8 2.7 2.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-star-o" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.9z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5.4 5.4 0 0 0-7.7 0L12 6.7l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7l1.1 1.1L12 21l7.7-6.6 1.1-1.1a5.4 5.4 0 0 0 0-7.7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-heart-o" viewBox="0 0 24 24"><path d="M20.8 5.6a5.4 5.4 0 0 0-7.7 0L12 6.7l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7l1.1 1.1L12 21l7.7-6.6 1.1-1.1a5.4 5.4 0 0 0 0-7.7z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M2.5 6.5L12 13l9.5-6.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.5L9 3h6l1.5 3H20a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+</svg>
+<div class="bg-blobs" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<header class="app-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <div class="brand-logo"><svg class="ico"><use href="#i-book"></use></svg></div>
+      <div class="brand-text">
+        <h1 class="brand-title">Contact<span>Hub</span></h1>
+        <p class="brand-sub">Smart Contact Manager</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="addContactBtn" class="btn btn-primary btn-add">
+        <svg class="ico ico-xs"><use href="#i-plus"></use></svg>
+        <span class="hide-sm">Add Contact</span><span class="only-sm">Add</span>
+      </button>
+      <button type="button" class="btn icon-btn hide-sm" aria-label="Notifications"><svg class="ico"><use href="#i-bell"></use></svg></button>
+      <button type="button" class="btn icon-btn hide-sm" aria-label="Settings"><svg class="ico"><use href="#i-gear"></use></svg></button>
+      <div class="profile-avatar">AO</div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="container">
+    <section class="stats">
+      <div class="row g-3">
+        <div class="col-6 col-md-4">
+          <div class="stat-card">
+            <div class="stat-icon stat-blue"><svg class="ico"><use href="#i-users"></use></svg></div>
+            <div>
+              <p class="stat-label">Total</p>
+              <p class="stat-value" id="totalCount">0</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="stat-card">
+            <div class="stat-icon stat-amber"><svg class="ico"><use href="#i-star"></use></svg></div>
+            <div>
+              <p class="stat-label">Favorites</p>
+              <p class="stat-value" id="favoritesCount">0</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="stat-card">
+            <div class="stat-icon stat-rose"><svg class="ico"><use href="#i-heart"></use></svg></div>
+            <div>
+              <p class="stat-label">Emergency</p>
+              <p class="stat-value" id="emergencyCount">0</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div class="content-col">
+        <section class="contacts-header">
+          <h2 class="page-title">All Contacts</h2>
+          <p class="page-sub" id="contactsSub">Manage your personal and professional connections</p>
+          <div class="search-box">
+            <svg class="ico search-ico"><use href="#i-search"></use></svg>
+            <input type="text" id="searchInput" class="form-control search-input" placeholder="Search by name, phone, or email..." />
+          </div>
+        </section>
+
+        <section id="contactsGrid" class="row g-3"></section>
+      </div>
+
+      <aside class="sidebar">
+        <section class="side-card">
+          <div class="side-head side-amber">
+            <div class="side-icon side-icon-amber"><svg class="ico"><use href="#i-star"></use></svg></div>
+            <div>
+              <h2 class="side-title">Favorites</h2>
+              <p class="side-sub">Quick access to starred contacts</p>
+            </div>
+          </div>
+          <div class="side-list" id="favoritesList"></div>
+        </section>
+
+        <section class="side-card">
+          <div class="side-head side-rose">
+            <div class="side-icon side-icon-rose"><svg class="ico"><use href="#i-heart"></use></svg></div>
+            <div>
+              <h2 class="side-title">Emergency</h2>
+              <p class="side-sub">Important contacts for urgent calls</p>
+            </div>
+          </div>
+          <div class="side-list" id="emergencyList"></div>
+        </section>
+      </aside>
+    </div>
+
+    <div class="mobile-sections">
+      <section class="side-card">
+        <div class="side-head side-amber">
+          <div class="side-icon side-icon-amber"><svg class="ico"><use href="#i-star"></use></svg></div>
+          <div>
+            <h2 class="side-title">Favorites</h2>
+            <p class="side-sub">Quick access</p>
+          </div>
+        </div>
+        <div class="side-list side-grid" id="favoritesListMobile"></div>
+      </section>
+
+      <section class="side-card">
+        <div class="side-head side-rose">
+          <div class="side-icon side-icon-rose"><svg class="ico"><use href="#i-heart"></use></svg></div>
+          <div>
+            <h2 class="side-title">Emergency</h2>
+            <p class="side-sub">Urgent contacts</p>
+          </div>
+        </div>
+        <div class="side-list side-grid" id="emergencyListMobile"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Add New Contact</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="contactForm" novalidate>
+        <div class="modal-body">
+          <div class="avatar-block">
+            <div class="avatar-preview" id="avatarPreview"><svg class="ico ico-lg"><use href="#i-user"></use></svg></div>
+            <label class="change-photo">
+              <svg class="ico ico-sm"><use href="#i-camera"></use></svg>
+              <span>Change Photo</span>
+              <input type="file" id="avatarInput" accept="image/*" class="hidden-input" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="contactName">Full Name <span class="req">*</span></label>
+            <input type="text" id="contactName" class="form-control" placeholder="Enter full name" />
+            <p class="error-msg is-hidden" id="contactNameError">Name should contain only letters and spaces (2-50 characters)</p>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="contactPhone">Phone Number <span class="req">*</span></label>
+            <input type="text" id="contactPhone" class="form-control" placeholder="e.g., 01012345678" />
+            <p class="error-msg is-hidden" id="contactPhoneError">Please enter a valid Egyptian phone number</p>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="contactEmail">Email Address</label>
+            <input type="text" id="contactEmail" class="form-control" placeholder="name@example.com" />
+            <p class="error-msg is-hidden" id="contactEmailError">Please enter a valid email address</p>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="contactAddress">Address</label>
+            <input type="text" id="contactAddress" class="form-control" placeholder="Enter address" />
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="contactGroup">Group</label>
+            <select id="contactGroup" class="form-select">
+              <option value="">Select a group</option>
+              <option value="family">Family</option>
+              <option value="friends">Friends</option>
+              <option value="work">Work</option>
+              <option value="school">School</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="contactNotes">Notes</label>
+            <textarea id="contactNotes" rows="2" class="form-control textarea" placeholder="Add notes about this contact"></textarea>
+          </div>
+
+          <div class="checks">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="contactFavorite" />
+              <label class="form-check-label" for="contactFavorite"><svg class="ico ico-xs star-amber"><use href="#i-star"></use></svg>Favorite</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="contactEmergency" />
+              <label class="form-check-label" for="contactEmergency"><svg class="ico ico-xs heart-rose"><use href="#i-heart"></use></svg>Emergency</label>
+            </div>
+          </div>
+
+          <input type="hidden" id="contactId" value="" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light btn-ghost" data-bs-dismiss="modal" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-save" id="saveBtn">
+            <svg class="ico ico-xs"><use href="#i-check"></use></svg>Save Contact
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-wrap is-hidden" id="confirmBox">
+  <div class="sheet-backdrop"></div>
+  <div class="sheet-viewport">
+    <div class="confirm-card">
+      <div class="confirm-icon"><svg class="ico ico-lg"><use href="#i-warning"></use></svg></div>
+      <h3 class="confirm-title" id="confirmTitle">Delete Contact?</h3>
+      <p class="confirm-text" id="confirmText"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-light btn-ghost" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Yes, delete it!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-wrap is-hidden" id="alertBox">
+  <div class="sheet-backdrop" id="alertBackdrop"></div>
+  <div class="sheet-viewport">
+    <div class="confirm-card alert-card">
+      <div class="confirm-icon" id="alertIcon"></div>
+      <h3 class="confirm-title" id="alertTitle"></h3>
+      <p class="confirm-text alert-text" id="alertText"></p>
+    </div>
+  </div>
+</div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/sweetalert2.all.min.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
